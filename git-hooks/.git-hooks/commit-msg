@@ -1,0 +1,21 @@
+#!/bin/bash
+# =============================================================================
+# Hook: commit-msg
+# Descripción: Bloquea commits que contengan Co-Authored-By de IA
+# =============================================================================
+
+COMMIT_MSG_FILE="$1"
+
+if grep -qi "Co-Authored-By:.*claude\|Co-Authored-By:.*anthropic\|Co-Authored-By:.*noreply@anthropic" "$COMMIT_MSG_FILE"; then
+    echo ""
+    echo "╔══════════════════════════════════════════════════════════════╗"
+    echo "║  ⛔ COMMIT BLOQUEADO                                        ║"
+    echo "╠══════════════════════════════════════════════════════════════╣"
+    echo "║  El mensaje contiene un Co-Authored-By de IA.               ║"
+    echo "║  Elimina esa línea del mensaje de commit.                   ║"
+    echo "╚══════════════════════════════════════════════════════════════╝"
+    echo ""
+    exit 1
+fi
+
+exit 0
